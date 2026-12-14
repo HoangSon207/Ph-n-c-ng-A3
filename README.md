@@ -20,3 +20,5 @@
   * `KT01 – KT04`: Thêm mới thành công 4 loại phương tiện (`XeDap`, `XeMay`, `OTo`, `OTo7Cho`) vào danh sách đội xe.
   * `KT05 – KT07`: Kiểm tra bắt lỗi nhập sai định dạng số, mã xe trùng lặp và chuỗi rỗng qua lớp tiện ích `Utils`.
   * `KT08 – KT10`: Kiểm tra từ chối cho thuê khi khách chưa đủ 18 tuổi hoặc không đúng hạng bằng lái (`A1/A2/B`).
+
+## Đặc tả xử lý hợp đồng & Hướng dẫn chạy (Cường)
