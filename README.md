@@ -9,3 +9,4 @@
 3. Cường - Nhánh `Cuong`: KhachThue, ThoiGian & HopDongThue (Template Method), Báo cáo Chương 2 (Đặc tả lớp), 3.2, 3.6, Test KT11–KT20.
 
 ## Kiến trúc hệ thống & Bảng giá phương tiện (Đức)
+* **Cây kế thừa đa mức (`PhuongTien`):** Lớp cơ sở trừu tượng `PhuongTien` quản lý mã xe, tên xe, trạng thái thuê và khai báo các hàm thuần ảo (`giaThueNgay()`, `getTienCoc()`, `dieuKienThue()`)
