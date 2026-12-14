@@ -5,12 +5,14 @@ HopDongThue::HopDongThue(std::string ma, KhachThue kh, PhuongTien* pt, ThoiGian 
     : maHD(ma), khach(kh), xe(pt), ngayBatDau(bd), ngayDuKienTra(kt), 
       ngayThucTra(kt), phiHuHong(0), daTra(false) {}
 
-// TEMPLATE METHOD (ham khong ao): Co dinh cong thuc tinh tong tien thanh toan
+// template method: Co dinh cong thuc tinh tong tien thanh toan
+// ham khong ao
 double HopDongThue::tinhTong() const {
     return tienThue() + phiPhat() + phiHuHong - tienCoc();
 }
 
 // Phat tra muon: moi gio muon phat 10% gia thue 1 ngay
+// tinh phi phat qua han
 double HopDongThue::phiPhat() const {
     double gioMuon = ngayThucTra - ngayDuKienTra;
     if (gioMuon <= 0) return 0;
@@ -22,6 +24,7 @@ double HopDongThue::tienCoc() const {
 }
 
 // Hop dong thue theo ngay: tinh so ngay thue (lam tron len) * don gia ngay
+// uu dai hop dong thang
 HopDongNgay::HopDongNgay(std::string ma, KhachThue kh, PhuongTien* pt, ThoiGian bd, ThoiGian kt)
     : HopDongThue(ma, kh, pt, bd, kt) {}
 
