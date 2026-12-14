@@ -5,7 +5,7 @@
 
 ## Thành viên & Phân công nhánh
 1. Sơn (Nhóm trưởng) - Nhánh Son: Quản lý Repo, Utils.h, DoiXe, Menu main.cpp, Báo cáo Chương 1, 3.1, 3.5, 5, 6.
-2. Đức - Nhánh `Duc`: Hệ thống lớp PhuongTien (6 lớp) & PhuongTienFactory, Bảng giá thuê + tiền cọc điều kiện, Báo cáo Chương 2 (UML, Factory), 3.3, 3.4, Test KT01–KT10.
+2. Đức - Nhánh `Duc`: Hệ thống lớp PhuongTien (6 lớp) & PhuongTienFactory, Báo cáo Chương 2 (UML, Factory), 3.3, 3.4, Test KT01–KT10.
 3. Cường - Nhánh `Cuong`: KhachThue, ThoiGian & HopDongThue (Template Method), Báo cáo Chương 2 (Đặc tả lớp), 3.2, 3.6, Test KT11–KT20.
 
 ## Kiến trúc hệ thống & Bảng giá phương tiện (Đức)
@@ -15,3 +15,4 @@
 * **Xe máy (`XeMay`):** Giá thuê `120.000đ/ngày`, tiền cọc `2.000.000đ`, yêu cầu khách từ 18 tuổi và có bằng `A1` hoặc `A2`.
 * **Ô tô 4 chỗ (`OTo`):** Giá thuê `700.000đ/ngày`, tiền cọc `10.000.000đ`, yêu cầu khách từ 18 tuổi và có bằng hạng `B`.
 * **Ô tô 7 chỗ (`OTo7Cho`):** Kế thừa từ `OTo`, giá thuê `900.000đ/ngày`, tiền cọc `15.000.000đ`, yêu cầu bằng hạng `B`.
+* **Mẫu thiết kế Factory (`PhuongTienFactory`):** Đóng gói logic khởi tạo động các đối tượng phương tiện theo loại xe người dùng chọn, giảm phụ thuộc cho lớp quản lý `DoiXe`.
