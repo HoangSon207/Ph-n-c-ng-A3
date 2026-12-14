@@ -32,3 +32,4 @@
   * Chạy chương trình: `.\QuanLyThueXe.exe`
 * **Kịch bản kiểm thử KT11 – KT20:**
   * `KT11 – KT13`: Lập hợp đồng thuê theo ngày và hợp đồng thuê theo tháng khi khách đạt đủ điều kiện.
+  * `KT14 – KT16`: Kiểm tra trạng thái xe tự động chuyển sang *Đang thuê* và chặn lập hợp đồng trùng trên cùng một xe.
