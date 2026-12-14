@@ -18,3 +18,4 @@
 * **Mẫu thiết kế Factory (`PhuongTienFactory`):** Đóng gói logic khởi tạo động các đối tượng phương tiện theo loại xe người dùng chọn, giảm phụ thuộc cho lớp quản lý `DoiXe`.
 * **Kịch bản kiểm thử KT01 – KT10:**
   * `KT01 – KT04`: Thêm mới thành công 4 loại phương tiện (`XeDap`, `XeMay`, `OTo`, `OTo7Cho`) vào danh sách đội xe.
+  * `KT05 – KT07`: Kiểm tra bắt lỗi nhập sai định dạng số, mã xe trùng lặp và chuỗi rỗng qua lớp tiện ích `Utils`.
