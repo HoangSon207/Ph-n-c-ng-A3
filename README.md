@@ -11,3 +11,4 @@
 ## Kiến trúc hệ thống & Bảng giá phương tiện (Đức)
 * **Cây kế thừa đa mức (`PhuongTien`):** Lớp cơ sở trừu tượng `PhuongTien` quản lý mã xe, tên xe, trạng thái thuê và khai báo các hàm thuần ảo (`giaThueNgay()`, `getTienCoc()`, `dieuKienThue()`)
 * **Nhóm phương tiện không động cơ (`XeDap`):** Giá thuê `50.000đ/ngày`, tiền cọc `500.000đ`, không yêu cầu độ tuổi tối thiểu và bằng lái.
+* **Nhóm phương tiện có động cơ (`XeCoDongCo`):** Bổ sung thuộc tính biển số (`bienSo`) làm lớp trung gian cho xe máy và ô tô.
