@@ -1,101 +1,66 @@
 #ifndef PHUONGTIEN_H
 #define PHUONGTIEN_H
-
 #include <string>
 #include "KhachThue.h"
 
-// Muc 1: Lop truu tuong PhuongTien
 class PhuongTien {
 protected:
     std::string maXe;
     std::string tenXe;
-    double donGiaNgay;
-    double tienCocMacDinh;
     bool dangThue;
-
 public:
-    PhuongTien(std::string maXe, std::string tenXe, double donGiaNgay, double tienCocMacDinh);
+    PhuongTien(std::string ma, std::string ten);
     virtual ~PhuongTien() = default;
-
-    std::string getMaXe() const;
-    std::string getTenXe() const;
-    double getTienCocMacDinh() const;
-    bool isDangThue() const;
-    void setDangThue(bool trangThai);
-
-    // Cac phuong thuc ao thuan tuy (Da hinh)
+    std::string getMaXe() const { return maXe; }
+    std::string getTenXe() const { return tenXe; }
+    bool isDangThue() const { return dangThue; }
+    void setDangThue(bool tt) { dangThue = tt; }
     virtual double giaThueNgay() const = 0;
+    virtual double getTienCoc() const = 0;
     virtual bool dieuKienThue(const KhachThue& kh) const = 0;
-    virtual std::string loaiXe() const = 0;
-
+    virtual std::string getLoaiXe() const = 0;
     virtual void hienThi() const;
 };
 
-// Nhanh XeDap (ke thua truc tiep PhuongTien)
 class XeDap : public PhuongTien {
 public:
-    XeDap(std::string maXe, std::string tenXe, double donGiaNgay, double tienCocMacDinh);
-
+    XeDap(std::string ma, std::string ten);
     double giaThueNgay() const override;
+    double getTienCoc() const override;
     bool dieuKienThue(const KhachThue& kh) const override;
-    std::string loaiXe() const override;
-    void hienThi() const override;
+    std::string getLoaiXe() const override;
 };
 
-// Muc 2: Lop XeCoDongCo (ke thua PhuongTien)
 class XeCoDongCo : public PhuongTien {
 protected:
     std::string bienSo;
-    std::string nhienLieu;
-
 public:
-    XeCoDongCo(std::string maXe, std::string tenXe, double donGiaNgay, double tienCocMacDinh,
-               std::string bienSo, std::string nhienLieu);
-
-    std::string getBienSo() const;
-    std::string getNhienLieu() const;
-    void hienThi() const override;
+    XeCoDongCo(std::string ma, std::string ten, std::string bs);
 };
 
-// Nhanh XeMay (ke thua XeCoDongCo)
 class XeMay : public XeCoDongCo {
-private:
-    int dungTichXiLanh;
-
 public:
-    XeMay(std::string maXe, std::string tenXe, double donGiaNgay, double tienCocMacDinh,
-          std::string bienSo, std::string nhienLieu, int dungTichXiLanh);
-
+    XeMay(std::string ma, std::string ten, std::string bs);
     double giaThueNgay() const override;
+    double getTienCoc() const override;
     bool dieuKienThue(const KhachThue& kh) const override;
-    std::string loaiXe() const override;
-    void hienThi() const override;
+    std::string getLoaiXe() const override;
 };
 
-// Muc 3: Lop OTo (mac dinh 4 cho, ke thua XeCoDongCo)
 class OTo : public XeCoDongCo {
-protected:
-    int soChoNgoi;
-
 public:
-    OTo(std::string maXe, std::string tenXe, double donGiaNgay, double tienCocMacDinh,
-        std::string bienSo, std::string nhienLieu, int soChoNgoi = 4);
-
+    OTo(std::string ma, std::string ten, std::string bs);
     double giaThueNgay() const override;
+    double getTienCoc() const override;
     bool dieuKienThue(const KhachThue& kh) const override;
-    std::string loaiXe() const override;
-    void hienThi() const override;
+    std::string getLoaiXe() const override;
 };
 
-// Muc 4: Lop OTo7Cho (ke thua OTo)
 class OTo7Cho : public OTo {
 public:
-    OTo7Cho(std::string maXe, std::string tenXe, double donGiaNgay, double tienCocMacDinh,
-            std::string bienSo, std::string nhienLieu);
-
+    OTo7Cho(std::string ma, std::string ten, std::string bs);
     double giaThueNgay() const override;
-    std::string loaiXe() const override;
-    void hienThi() const override;
+    double getTienCoc() const override;
+    std::string getLoaiXe() const override;
 };
-
 #endif
