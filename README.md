@@ -31,4 +31,4 @@
   * Biên dịch toàn bộ 14 file: `g++ -std=c++17 *.cpp -o QuanLyThueXe.exe`
   * Chạy chương trình: `.\QuanLyThueXe.exe`
 * **Kịch bản kiểm thử KT11 – KT20:**
-* 
+  * `KT11 – KT13`: Lập hợp đồng thuê theo ngày và hợp đồng thuê theo tháng khi khách đạt đủ điều kiện.
