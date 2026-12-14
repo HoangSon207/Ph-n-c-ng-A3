@@ -43,6 +43,7 @@ bool OTo::dieuKienThue(const KhachThue& kh) const {
 std::string OTo::getLoaiXe() const { return "O to 4 cho"; }
 
 // 4. O to 7 cho: Ke thua tu OTo (giu nguyen dieu kien bang B, >= 21 tuoi), gia cao hon
+// xe 7 cho
 OTo7Cho::OTo7Cho(std::string ma, std::string ten, std::string bs) : OTo(ma, ten, bs) {}
 double OTo7Cho::giaThueNgay() const { return 1100000; }
 double OTo7Cho::getTienCoc() const { return 7000000; }
