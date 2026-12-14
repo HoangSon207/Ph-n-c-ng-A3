@@ -24,3 +24,4 @@
 ## Đặc tả xử lý hợp đồng & Hướng dẫn chạy (Cường)
 * **Lớp khách thuê (`KhachThue`):** Lưu trữ mã khách hàng, họ tên, độ tuổi và hạng bằng lái phục vụ kiểm tra điều kiện thuê xe.
 * **Xử lý thời gian (`ThoiGian`):** Hỗ trợ kiểm tra năm nhuận (`laNamNhuan`), quy đổi tổng số giờ (`tongGio`) và nạp chồng toán tử trừ (`operator-`) để tính chính xác khoảng thời gian thuê.
+* **Mẫu thiết kế Template Method (`HopDongThue`):** Hàm `tinhTong()` cố định khung tính tổng thanh toán (`tienThue() + phiPhat() + phiHuHong`), cho phép `HopDongNgay` và `HopDongThang` (giảm giá thuê dài hạn) tự định nghĩa phần `tienThue()`.
