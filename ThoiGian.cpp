@@ -3,7 +3,7 @@
 ThoiGian::ThoiGian(int ng, int th, int nm, int g) 
     : ngay(ng), thang(th), nam(nm), gio(g) {}
 
-// Kiem tra nam nhuan: chia het cho 400 HOAC (chia het cho 4 nhung khong chia het cho 100)
+// Kiem tra nam nhuan
 bool ThoiGian::laNamNhuan(int y) {
     return (y % 400 == 0) || (y % 4 == 0 && y % 100 != 0);
 }
@@ -16,6 +16,7 @@ int ThoiGian::soNgayTrongThang(int m, int y) {
 }
 
 // Quy doi moc thoi gian ra tong so gio ke tu nam 1 de de tru nhau
+// quy doi tong gio
 long long ThoiGian::tongGio() const {
     long long tongNgay = 0;
     for (int y = 1; y < nam; ++y) {
@@ -24,11 +25,13 @@ long long ThoiGian::tongGio() const {
     for (int m = 1; m < thang; ++m) {
         tongNgay += soNgayTrongThang(m, nam);
     }
+    
     tongNgay += (ngay - 1);
     return tongNgay * 24 + gio;
 }
 
-// Nap chong toan tu tru (-): lay thoi gian sau tru thoi gian truoc ra so gio chenh lech
+// Nap chong toan tu
+
 double ThoiGian::operator-(const ThoiGian& other) const {
     return static_cast<double>(this->tongGio() - other.tongGio());
 }
