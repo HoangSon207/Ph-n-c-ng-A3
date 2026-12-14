@@ -1,32 +1,21 @@
 #ifndef DOIXE_H
 #define DOIXE_H
-
 #include <vector>
-#include <memory>
-#include <string>
 #include "PhuongTien.h"
 #include "HopDongThue.h"
 
 class DoiXe {
 private:
-    std::vector<std::unique_ptr<PhuongTien>> dsXe;
-    std::vector<std::unique_ptr<HopDongThue>> dsHopDong;
-
-    PhuongTien* timXeTheoMa(const std::string& maXe) const;
-    void khoiTaoDuLieuMau();
-
+    std::vector<PhuongTien*> danhSachXe;
+    std::vector<HopDongThue*> danhSachHD;
 public:
-    DoiXe();
-
-    // 6 chuc nang menu theo yeu cau de bai
+    DoiXe() = default;
+    ~DoiXe();
     void themXe();
-    void lapHopDongThue();
-    void traXeVaTinhTien();
-    void hienThiXeDangChoThue() const;
-    void hienThiXeSapDenHanTra() const;
-    void thongKeDoanhThuTheoLoaiXe() const;
-
-    void hienThiTatCaXe() const;
+    void lapHopDong();
+    void traXe();
+    void hienThiXeDangThue() const;
+    void hienThiXeSapDenHan() const;
+    void thongKeDoanhThu() const;
 };
-
 #endif
