@@ -28,3 +28,4 @@
 * **Phí phạt quá hạn:** Tự động tính phạt bằng `150%` đơn giá thuê ngày nếu thời gian trả thực tế vượt quá thời gian dự kiến.
 * **Hướng dẫn biên dịch & Chạy chương trình:**
   * Mở thư mục mã nguồn trong VS Code, mở Terminal (`Ctrl + ~`).
+  * Biên dịch toàn bộ 14 file: `g++ -std=c++17 *.cpp -o QuanLyThueXe.exe`
