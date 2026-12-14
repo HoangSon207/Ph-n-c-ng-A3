@@ -1,69 +1,46 @@
 #ifndef HOPDONGTHUE_H
 #define HOPDONGTHUE_H
-
 #include <string>
 #include "KhachThue.h"
 #include "PhuongTien.h"
 #include "ThoiGian.h"
 
-// Lop truu tuong HopDongThue ap dung Template Method
 class HopDongThue {
 protected:
     std::string maHD;
     KhachThue khach;
-    PhuongTien* xe; // Tro toi xe trong DoiXe (khong so huu)
-    ThoiGian tgThue;
-    ThoiGian tgDuKienTra;
-    ThoiGian tgThucTra;
+    PhuongTien* xe;
+    ThoiGian ngayBatDau;
+    ThoiGian ngayDuKienTra;
+    ThoiGian ngayThucTra;
     double phiHuHong;
-    bool daTraXe;
-
+    bool daTra;
 public:
-    HopDongThue(std::string maHD, const KhachThue& khach, PhuongTien* xe,
-                const ThoiGian& tgThue, const ThoiGian& tgDuKienTra);
+    HopDongThue(std::string ma, KhachThue kh, PhuongTien* pt, ThoiGian bd, ThoiGian kt);
     virtual ~HopDongThue() = default;
-
-    std::string getMaHD() const;
-    KhachThue getKhach() const;
-    PhuongTien* getXe() const;
-    ThoiGian getTgThue() const;
-    ThoiGian getTgDuKienTra() const;
-    bool isDaTraXe() const;
-
-    void hoanTatTraXe(const ThoiGian& thucTra, double phiHuHong);
-
-    // Template Method (khong ao): tinhTong() = tienThue() + phiPhat() + phiHuHong - tienCoc()
     double tinhTong() const;
-
-    // Cac phuong thuc ao cho lop con ghi de
     virtual double tienThue() const = 0;
-    virtual double phiPhat() const;
-    virtual double tienCoc() const;
-    virtual std::string loaiHopDong() const = 0;
-
-    virtual void hienThi() const;
+    double phiPhat() const;
+    double tienCoc() const;
+    std::string getMaHD() const { return maHD; }
+    bool isDaTra() const { return daTra; }
+    void setTraXe(ThoiGian thucTra, double huHong) { ngayThucTra = thucTra; phiHuHong = huHong; daTra = true; }
+    PhuongTien* getXe() const { return xe; }
+    ThoiGian getNgayDuKienTra() const { return ngayDuKienTra; }
+    double getPhiHuHong() const { return phiHuHong; }
 };
 
 class HopDongNgay : public HopDongThue {
 public:
-    HopDongNgay(std::string maHD, const KhachThue& khach, PhuongTien* xe,
-                const ThoiGian& tgThue, const ThoiGian& tgDuKienTra);
-
+    HopDongNgay(std::string ma, KhachThue kh, PhuongTien* pt, ThoiGian bd, ThoiGian kt);
     double tienThue() const override;
-    std::string loaiHopDong() const override;
 };
 
 class HopDongThang : public HopDongThue {
 private:
     int soThang;
-    double tyLeUuDai; // Mac dinh 0.8 (giam 20% so voi thue le 30 ngay)
-
 public:
-    HopDongThang(std::string maHD, const KhachThue& khach, PhuongTien* xe,
-                 const ThoiGian& tgThue, int soThang, double tyLeUuDai = 0.8);
-
+    HopDongThang(std::string ma, KhachThue kh, PhuongTien* pt, ThoiGian bd, ThoiGian kt, int thang);
     double tienThue() const override;
-    std::string loaiHopDong() const override;
 };
-
 #endif
