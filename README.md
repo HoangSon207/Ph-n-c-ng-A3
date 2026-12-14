@@ -22,3 +22,4 @@
   * `KT08 – KT10`: Kiểm tra từ chối cho thuê khi khách chưa đủ 18 tuổi hoặc không đúng hạng bằng lái (`A1/A2/B`).
 
 ## Đặc tả xử lý hợp đồng & Hướng dẫn chạy (Cường)
+* **Lớp khách thuê (`KhachThue`):** Lưu trữ mã khách hàng, họ tên, độ tuổi và hạng bằng lái phục vụ kiểm tra điều kiện thuê xe.
