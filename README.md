@@ -26,3 +26,5 @@
 * **Xử lý thời gian (`ThoiGian`):** Hỗ trợ kiểm tra năm nhuận (`laNamNhuan`), quy đổi tổng số giờ (`tongGio`) và nạp chồng toán tử trừ (`operator-`) để tính chính xác khoảng thời gian thuê.
 * **Mẫu thiết kế Template Method (`HopDongThue`):** Hàm `tinhTong()` cố định khung tính tổng thanh toán (`tienThue() + phiPhat() + phiHuHong`), cho phép `HopDongNgay` và `HopDongThang` (giảm giá thuê dài hạn) tự định nghĩa phần `tienThue()`.
 * **Phí phạt quá hạn:** Tự động tính phạt bằng `150%` đơn giá thuê ngày nếu thời gian trả thực tế vượt quá thời gian dự kiến.
+* **Hướng dẫn biên dịch & Chạy chương trình:**
+  * Mở thư mục mã nguồn trong VS Code, mở Terminal (`Ctrl + ~`).
