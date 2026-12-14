@@ -34,3 +34,4 @@
   * `KT11 – KT13`: Lập hợp đồng thuê theo ngày và hợp đồng thuê theo tháng khi khách đạt đủ điều kiện.
   * `KT14 – KT16`: Kiểm tra trạng thái xe tự động chuyển sang *Đang thuê* và chặn lập hợp đồng trùng trên cùng một xe.
   * `KT17 – KT18`: Trả xe đúng hạn (hoàn cọc, không phạt) và trả xe quá hạn (tự động cộng phí phạt 150% + phí hư hỏng).
+  * `KT19 – KT20`: Hiển thị danh sách xe đang thuê, lọc xe sắp đến hạn trả trong 24h và thống kê doanh thu theo từng loại xe.
