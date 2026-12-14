@@ -1,7 +1,7 @@
 # Bài tập lớn A3 - Lập trình hướng đối tượng
 - Nhóm: Nhóm 8 
 - Đề tài: Chủ đề 5 - Quản lý cho thuê xe
-- Ngôn ngữ & Chuẩn biên dịch: C++ 
+- Ngôn ngữ & Chuẩn biên dịch: C++17
 
 ## Thành viên & Phân công nhánh
 1. Sơn (Nhóm trưởng) - Nhánh Son: Quản lý Repo, Utils.h, DoiXe, Menu main.cpp, Báo cáo Chương 1, 3.1, 3.5, 5, 6.
