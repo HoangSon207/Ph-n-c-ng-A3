@@ -17,3 +17,4 @@
 * **Ô tô 7 chỗ (`OTo7Cho`):** Kế thừa từ `OTo`, giá thuê `900.000đ/ngày`, tiền cọc `15.000.000đ`, yêu cầu bằng hạng `B`.
 * **Mẫu thiết kế Factory (`PhuongTienFactory`):** Đóng gói logic khởi tạo động các đối tượng phương tiện theo loại xe người dùng chọn, giảm phụ thuộc cho lớp quản lý `DoiXe`.
 * **Kịch bản kiểm thử KT01 – KT10:**
+  * `KT01 – KT04`: Thêm mới thành công 4 loại phương tiện (`XeDap`, `XeMay`, `OTo`, `OTo7Cho`) vào danh sách đội xe.
