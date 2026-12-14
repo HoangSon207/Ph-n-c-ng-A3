@@ -29,3 +29,4 @@
 * **Hướng dẫn biên dịch & Chạy chương trình:**
   * Mở thư mục mã nguồn trong VS Code, mở Terminal (`Ctrl + ~`).
   * Biên dịch toàn bộ 14 file: `g++ -std=c++17 *.cpp -o QuanLyThueXe.exe`
+  * Chạy chương trình: `.\QuanLyThueXe.exe`
