@@ -13,3 +13,4 @@
 * **Nhóm phương tiện không động cơ (`XeDap`):** Giá thuê `50.000đ/ngày`, tiền cọc `500.000đ`, không yêu cầu độ tuổi tối thiểu và bằng lái.
 * **Nhóm phương tiện có động cơ (`XeCoDongCo`):** Bổ sung thuộc tính biển số (`bienSo`) làm lớp trung gian cho xe máy và ô tô.
 * **Xe máy (`XeMay`):** Giá thuê `120.000đ/ngày`, tiền cọc `2.000.000đ`, yêu cầu khách từ 18 tuổi và có bằng `A1` hoặc `A2`.
+* **Ô tô 4 chỗ (`OTo`):** Giá thuê `700.000đ/ngày`, tiền cọc `10.000.000đ`, yêu cầu khách từ 18 tuổi và có bằng hạng `B`.
