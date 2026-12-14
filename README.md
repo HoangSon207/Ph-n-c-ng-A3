@@ -16,3 +16,4 @@
 * **Ô tô 4 chỗ (`OTo`):** Giá thuê `700.000đ/ngày`, tiền cọc `10.000.000đ`, yêu cầu khách từ 18 tuổi và có bằng hạng `B`.
 * **Ô tô 7 chỗ (`OTo7Cho`):** Kế thừa từ `OTo`, giá thuê `900.000đ/ngày`, tiền cọc `15.000.000đ`, yêu cầu bằng hạng `B`.
 * **Mẫu thiết kế Factory (`PhuongTienFactory`):** Đóng gói logic khởi tạo động các đối tượng phương tiện theo loại xe người dùng chọn, giảm phụ thuộc cho lớp quản lý `DoiXe`.
+* **Kịch bản kiểm thử KT01 – KT10:**
