@@ -20,8 +20,8 @@ public:
     virtual ~HopDongThue() = default;
     double tinhTong() const;
     virtual double tienThue() const = 0;
-    double phiPhat() const;
-    double tienCoc() const;
+    virtual double phiPhat() const;
+    virtual double tienCoc() const;
     std::string getMaHD() const { return maHD; }
     bool isDaTra() const { return daTra; }
     void setTraXe(ThoiGian thucTra, double huHong) { ngayThucTra = thucTra; phiHuHong = huHong; daTra = true; }
