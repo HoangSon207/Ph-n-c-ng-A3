@@ -68,3 +68,24 @@ Yêu cầu tóm tắt: Bổ sung các phần còn thiếu trong báo cáo Word d
 Phần AI hỗ trợ: Chỉ ra lỗi chính tả và sai lệch tài liệu (KhachThue và DoiXe là private, bằng lái XeMay là A1/A2/B); tạo mã Mermaid sơ đồ UML mục 2.2, nội dung mục 3.2 đến 3.6, ghép nội dung Chương 4, Tài liệu tham khảo và Phụ lục A.
 Nhóm kiểm chứng và chỉnh sửa: Nhóm tự xuất ảnh UML, chèn 14 ảnh minh chứng từ Chuong4_Kiem_thu_va_ket_qua.docx, điền số commit GitHub và bổ sung chi tiết ThoiGian.h/.cpp, PhuongTienFactory.h, Utils.h.
 
+Lần 7
+Ngày: 21/12 – 23/12
+Thành viên: Cả nhóm
+Công cụ AI: Không
+Yêu cầu tóm tắt: hoàn thiện lại slide và báo cáo
+Phần AI hỗ trợ: không
+Nhóm kiểm chứng và chỉnh sửa: không
+
+4. VẤN ĐỀ NHÓM TỰ PHÁT HIỆN VÀ KIỂM CHỨNG
+
+Định dạng tiền tệ và thông báo hoàn cọc: Số tiền lớn hiển thị dạng khoa học (1e+06, 5e+06, 1.42e+07) và câu thông báo trả xe vẫn in số âm khi hoàn cọc; cần dùng std::fixed và std::setprecision(0) nếu nâng cấp thêm.
+
+Số lượng ca kiểm thử 
+
+Lệnh biên dịch kiểm chứng trên môi trường dòng lệnh:
+g++ -std=c++17 -Wall -Wextra *.cpp -o QuanLyThueXe
+./QuanLyThueXe
+
+5. VIỆC CẦN HOÀN THIỆN TRƯỚC KHI NỘP
+
+Đồng bộ nội dung mục 3 và mục 4 vào mục 5.3 của báo cáo Word.
