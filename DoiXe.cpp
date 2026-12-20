@@ -3,6 +3,16 @@
 #include "Utils.h"
 #include <iostream>
 
+// Ham phu tinh so ngay trong thang (co xu ly nam nhuan)
+static int soNgayCuaThang(int th, int nm) {
+    if (th == 2) {
+        bool nhuan = (nm % 4 == 0 && nm % 100 != 0) || (nm % 400 == 0);
+        return nhuan ? 29 : 28;
+    }
+    if (th == 4 || th == 6 || th == 9 || th == 11) return 30;
+    return 31;
+}
+
 DoiXe::~DoiXe() {
     for (auto hd : danhSachHD) delete hd;
     for (auto xe : danhSachXe) delete xe;
@@ -12,6 +22,15 @@ DoiXe::~DoiXe() {
 void DoiXe::themXe() {
     int loai = Utils::nhapSoNguyen("Loai xe (1:Xe dap, 2:Xe may, 3:O to 4 cho, 4:O to 7 cho): ", 1, 4);
     std::string ma = Utils::nhapChuoiKhongRong("Nhap ma xe: ");
+
+    // Kiem tra trung ma xe
+    for (auto xe : danhSachXe) {
+        if (xe->getMaXe() == ma) {
+            std::cout << "[Loi] Ma xe '" << ma << "' da ton tai!\n";
+            return;
+        }
+    }
+
     std::string ten = Utils::nhapChuoiKhongRong("Nhap ten xe: ");
     std::string bs = (loai == 1) ? "Khong co" : Utils::nhapChuoiKhongRong("Nhap bien so: ");
 
@@ -56,11 +75,27 @@ void DoiXe::lapHopDong() {
 
     if (loaiHD == 1) {
         int soNgay = Utils::nhapSoNguyen("So ngay thue: ", 1, 365);
-        ThoiGian kt(ng + soNgay, th, nm, g);
+        int ktNg = ng + soNgay;
+        int ktTh = th;
+        int ktNm = nm;
+        while (ktNg > soNgayCuaThang(ktTh, ktNm)) {
+            ktNg -= soNgayCuaThang(ktTh, ktNm);
+            ktTh++;
+if (ktTh > 12) {
+                ktTh = 1;
+                ktNm++;
+            }
+        }
+        ThoiGian kt(ktNg, ktTh, ktNm, g);
         danhSachHD.push_back(new HopDongNgay(maHD, kh, xeChon, bd, kt));
     } else {
         int soThang = Utils::nhapSoNguyen("So thang thue: ", 1, 24);
-        ThoiGian kt(ng, th + soThang, nm, g);
+        int tongThang = (th - 1) + soThang;
+        int ktNm = nm + tongThang / 12;
+        int ktTh = tongThang % 12 + 1;
+        int maxNg = soNgayCuaThang(ktTh, ktNm);
+        int ktNg = (ng > maxNg) ? maxNg : ng;
+        ThoiGian kt(ktNg, ktTh, ktNm, g);
         danhSachHD.push_back(new HopDongThang(maHD, kh, xeChon, bd, kt, soThang));
     }
     xeChon->setDangThue(true);
@@ -121,7 +156,7 @@ void DoiXe::thongKeDoanhThu() const {
         if (hd->isDaTra()) {
             double thu = hd->tienThue() + hd->phiPhat() + hd->getPhiHuHong();
             std::string loai = hd->getXe()->getLoaiXe();
-            if (loai == "Xe dap") dtXeDap += thu;
+if (loai == "Xe dap") dtXeDap += thu;
             else if (loai == "Xe may") dtXeMay += thu;
             else if (loai == "O to 4 cho") dtOTo4 += thu;
             else if (loai == "O to 7 cho") dtOTo7 += thu;
