@@ -28,3 +28,43 @@ Yêu cầu tóm tắt: Phân tích đề bài, yêu cầu cần đạt để l�
 Phần AI hỗ trợ: Gợi ý danh sách lớp, khung chương 1
 Nhóm kiểm chứng và chỉnh sửa: Đối chiếu lại với đề bài; thống nhất cấu trúc 14 tệp và 6 chức năng menu.
 
+Lần 2
+Ngày: 10/12 - 13/12
+Thành viên: Hà Mạnh Cường
+Công cụ AI: Claude
+Yêu cầu tóm tắt: Gợi ý thiết kế cây kế thừa PhuongTien, HopDongThue và 2 mẫu thiết kế.
+Phần AI hỗ trợ: Đề xuất lớp trung gian XeCoDongCo, PhuongTienFactory và Template Method tinhTong().
+Nhóm kiểm chứng và chỉnh sửa: Tự cài đặt các tệp .h/.cpp; chỉnh đơn giá, tiền cọc và điều kiện bằng lái đúng đề bài.
+
+Lần 3
+Ngày: 10/12 – 13/12
+Thành viên: Hoàng Huy Đức
+Công cụ AI: Antigravity
+Yêu cầu tóm tắt: Hỗ trợ tạo khung tệp, sửa lỗi include/linker và tích hợp trên nhánh làm việc
+Phần AI hỗ trợ: Gợi ý sửa lỗi biên dịch và tổ chức tách tệp .h, .cpp trong dự án
+Nhóm kiểm chứng và chỉnh sửa: Biên dịch kiểm tra từng module, tách nhánh Son, Cuong, Duc và đẩy lên GitHub
+
+Lần 4
+Ngày: 10/12 - 13/12
+Thành viên: Hoàng Thái Sơn
+Công cụ AI: Grok
+Yêu cầu tóm tắt: Gợi ý các ca kiểm thử biên và ngoại lệ cho hàm nhập liệu, ngày tháng và trả xe
+Phần AI hỗ trợ: Đề xuất các tình huống nhập sai kiểu, mã rỗng, trả muộn và thuê tháng vượt qua tháng 12
+Nhóm kiểm chứng và chỉnh sửa: Lập bảng các ca kiểm thử, tính tay kết quả và chạy thực tế kèm ảnh chụp màn hình
+
+Lần 5
+Ngày: 20/12
+Thành viên: Hoàng Thái Sơn / Nhóm
+Công cụ AI: Gemini
+Yêu cầu tóm tắt: Rà soát mã nguồn và sửa lại các lỗi nếu có
+Phần AI hỗ trợ: Phát hiện thiếu từ khóa virtual ở phiPhat() và tienCoc() trong HopDongThue.h; viết bản sửa kiểm tra trùng mã xe trong themXe() và chuẩn hóa ngày tháng vượt cuối tháng/năm trong lapHopDong() của DoiXe.cpp.
+Nhóm kiểm chứng và chỉnh sửa: Đối chiếu với mã gốc; cần biên dịch lại và chạy thử lại trên Dev-C++ trước khi chốt nộp.
+
+Lần 6
+Ngày: 20/12/2026
+Thành viên: Hoàng Thái Sơn / Nhóm
+Công cụ AI: Gemini
+Yêu cầu tóm tắt: Bổ sung các phần còn thiếu trong báo cáo Word dựa trên mã nguồn và Chương 4.
+Phần AI hỗ trợ: Chỉ ra lỗi chính tả và sai lệch tài liệu (KhachThue và DoiXe là private, bằng lái XeMay là A1/A2/B); tạo mã Mermaid sơ đồ UML mục 2.2, nội dung mục 3.2 đến 3.6, ghép nội dung Chương 4, Tài liệu tham khảo và Phụ lục A.
+Nhóm kiểm chứng và chỉnh sửa: Nhóm tự xuất ảnh UML, chèn 14 ảnh minh chứng từ Chuong4_Kiem_thu_va_ket_qua.docx, điền số commit GitHub và bổ sung chi tiết ThoiGian.h/.cpp, PhuongTienFactory.h, Utils.h.
+
