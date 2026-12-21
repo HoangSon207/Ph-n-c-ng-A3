@@ -56,7 +56,7 @@ void DoiXe::lapHopDong() {
     std::string maKH = Utils::nhapChuoiKhongRong("Ma khach hang: ");
     std::string tenKH = Utils::nhapChuoiKhongRong("Ho ten khach: ");
     int tuoi = Utils::nhapSoNguyen("Tuoi khach: ", 1, 100);
-    std::string bl = Utils::nhapChuoiKhongRong("Hang bang lai (Khong/A1/A2/B): ");
+    std::string bl = Utils::nhapChuoiKhongRong("Hang bang lai (Khong/A/A1/B): ");
     KhachThue kh(maKH, tenKH, tuoi, bl);
 
     // Kiem tra dieu kien thue da hinh theo tung loai xe
