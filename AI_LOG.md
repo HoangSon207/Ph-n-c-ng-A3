@@ -65,7 +65,7 @@ Ngày: 20/12/2026
 Thành viên: Hoàng Thái Sơn / Nhóm
 Công cụ AI: Gemini
 Yêu cầu tóm tắt: Bổ sung các phần còn thiếu trong báo cáo Word dựa trên mã nguồn và Chương 4.
-Phần AI hỗ trợ: Chỉ ra lỗi chính tả và sai lệch tài liệu (KhachThue và DoiXe là private, bằng lái XeMay là A1/A2/B); tạo mã Mermaid sơ đồ UML mục 2.2, nội dung mục 3.2 đến 3.6, ghép nội dung Chương 4, Tài liệu tham khảo và Phụ lục A.
+Phần AI hỗ trợ: Chỉ ra lỗi chính tả và sai lệch tài liệu (KhachThue và DoiXe là private, bằng lái XeMay là A/A1/B); tạo mã Mermaid sơ đồ UML mục 2.2, nội dung mục 3.2 đến 3.6, ghép nội dung Chương 4.
 Nhóm kiểm chứng và chỉnh sửa: Nhóm tự xuất ảnh UML, chèn 14 ảnh minh chứng từ Chuong4_Kiem_thu_va_ket_qua.docx, điền số commit GitHub và bổ sung chi tiết ThoiGian.h/.cpp, PhuongTienFactory.h, Utils.h.
 
 Lần 7
