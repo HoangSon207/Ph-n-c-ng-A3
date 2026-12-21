@@ -16,7 +16,7 @@ Antigravity: Hỗ trợ thao tác, gỡ lỗi trực tiếp trên các tệp mã
 
 Grok: Tra cứu nhanh cú pháp C++17, gợi ý các ca kiểm thử biên, ngoại lệ và giải thích hành vi lỗi.
 
-Gemini: Rà soát toàn bộ mã nguồn đối chiếu báo cáo, sửa lỗi HopDongThue.h và DoiXe.cpp (KT09, KT30), tổng hợp các mục còn thiếu trong báo cáo và lập nội dung AI_LOG.md.
+Gemini: Rà soát toàn bộ mã nguồn đối chiếu báo cáo, sửa lỗi HopDongThue.h và DoiXe.cpp, tổng hợp các mục còn thiếu trong báo cáo và lập nội dung AI_LOG.md.
 
 3. NHẬT KÝ CHI TIẾT THEO TIẾN ĐỘ
 
