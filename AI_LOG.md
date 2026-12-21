@@ -54,4 +54,4 @@ Thành viên: Hoàng Thái Sơn và nhóm
 Công cụ AI: Antigravity
 Yêu cầu: Đối chiếu toàn bộ mã nguồn github với yêu cầu đề bài và đề cương báo cáo A3.
 Phần AI hỗ trợ: Phát hiện các lỗi nhỏ còn sót.
-Nhóm kiểm chứng & chỉnh sửa: Nhóm nâng cấp DoiXe sang std::unique_ptr, chuẩn hóa Utils bằng std::getline, bổ sung kiểm tra ngày hợp lệ/trùng maHD, biên dịch lại bằng g++ -std=c++17 -Wall -Wextra.
+Nhóm kiểm chứng & chỉnh sửa: Sửa qua những lỗi nhỏ
