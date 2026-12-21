@@ -22,13 +22,13 @@ std::string XeDap::getLoaiXe() const { return "Xe dap"; }
 XeCoDongCo::XeCoDongCo(std::string ma, std::string ten, std::string bs)
     : PhuongTien(ma, ten), bienSo(bs) {}
 
-// 2. Xe may: Tu 18 tuoi tro len, co bang A1, A2 hoac B
+// 2. Xe may: Tu 18 tuoi tro len, co bang A, A1 hoac B
 XeMay::XeMay(std::string ma, std::string ten, std::string bs) : XeCoDongCo(ma, ten, bs) {}
 double XeMay::giaThueNgay() const { return 150000; }
 double XeMay::getTienCoc() const { return 1000000; }
 bool XeMay::dieuKienThue(const KhachThue& kh) const {
     std::string bl = kh.getHangBangLai();
-    return kh.getTuoi() >= 18 && (bl == "A1" || bl == "A2" || bl == "B" || bl == "a1" || bl == "b");
+    return kh.getTuoi() >= 18 && (bl == "A" || bl == "A1" || bl == "B" || bl == "a1" || bl == "b");
 }
 std::string XeMay::getLoaiXe() const { return "Xe may"; }
 
