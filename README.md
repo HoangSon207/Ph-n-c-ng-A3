@@ -34,7 +34,7 @@ Chạy chương trình:
  .\QuanLyThueXe.exe
 
 **Kịch bản kiểm thử chính**
-*KT01 - KT02:* Nhập sai kiểu (abc), nhập rỗng, nhập ngoài phạm vi (7) ở menu và các trường số → báo lỗi rõ ràng, yêu cầu nhập lại, không treo hay lặp vô hạn.
+*KT01 - KT02:* Nhập sai kiểu (abc), nhập rỗng, nhập ngoài phạm vi (7) ở menu và các trường số báo lỗi rõ ràng, yêu cầu nhập lại, không treo hay lặp vô hạn.
 *KT03 - KT07:* Thêm mới đủ 4 loại phương tiện (XeDap, XeMay, OTo, OTo7Cho), kiểm tra chặn chuỗi rỗng và chặn trùng maXe.
 *KT08 - KT13:* Kiểm tra từ chối khách chưa đủ tuổi/bằng lái; lập HopDongNgay và HopDongThang thành công; chặn trùng maHD và chặn thuê xe đang cho thuê.
 *KT14 - KT15:* Hiển thị danh sách xe đang cho thuê và lọc xe sắp đến hạn trả trong vòng 24 giờ tới.
