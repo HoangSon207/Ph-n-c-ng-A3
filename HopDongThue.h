@@ -26,6 +26,7 @@ public:
     bool isDaTra() const { return daTra; }
     void setTraXe(ThoiGian thucTra, double huHong) { ngayThucTra = thucTra; phiHuHong = huHong; daTra = true; }
     PhuongTien* getXe() const { return xe; }
+    ThoiGian getNgayBatDau() const { return ngayBatDau; }
     ThoiGian getNgayDuKienTra() const { return ngayDuKienTra; }
     double getPhiHuHong() const { return phiHuHong; }
 };
