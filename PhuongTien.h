@@ -36,6 +36,8 @@ protected:
     std::string bienSo;
 public:
     XeCoDongCo(std::string ma, std::string ten, std::string bs);
+    std::string getBienSo() const { return bienSo; }
+    void hienThi() const override;
 };
 
 class XeMay : public XeCoDongCo {
