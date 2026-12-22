@@ -1,13 +1,13 @@
-Bài tập lớn A3 - Lập trình hướng đối tượng
+**Bài tập lớn A3 - Lập trình hướng đối tượng**
 Nhóm: Nhóm 8
 Đề tài: Chủ đề 5 - Quản lý cho thuê xe
-Ngôn ngữ & Chuẩn biên dịch: C++17
-Thành viên & Phân công nhánh
+Ngôn ngữ & chuẩn biên dịch: C++17
+Thành viên & phân công nhánh
 Hoàng Thái Sơn (nhóm trưởng) - nhánh Son: Quản lý repo, Utils.h, DoiXe, main.cpp, báo cáo chương 1, 3, 4.
 Hoàng Huy Đức - nhánh Duc: Hệ thống lớp PhuongTien (6 lớp) & PhuongTienFactory, báo cáo chương 5, 3.3, 3.4.
 Hà Mạnh Cường - nhánh Cuong: KhachThue, ThoiGian & HopDongThue (template method), báo cáo chương 2, 6.
 
-Kiến trúc hệ thống & Quy tắc nghiệp vụ
+Kiến trúc hệ thống & quy tắc nghiệp vụ
 Cây kế thừa PhuongTien: Lớp cơ sở trừu tượng PhuongTien quản lý mã xe, tên xe, trạng thái thuê và khai báo các hàm thuần ảo (giaThueNgay(), getTienCoc(), dieuKienThue(), getLoaiXe()).
 
 XeDap: Giá thuê 50.000 VNĐ/ngày, tiền cọc 200.000 VNĐ, không yêu cầu độ tuổi và bằng lái.
