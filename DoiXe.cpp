@@ -1,30 +1,30 @@
 #include "DoiXe.h"
 #include "PhuongTienFactory.h"
 #include "Utils.h"
+#include <iomanip>
 #include <iostream>
+#include <map>
 
-// Ham phu tinh so ngay trong thang (co xu ly nam nhuan)
-static int soNgayCuaThang(int th, int nm) {
-    if (th == 2) {
-        bool nhuan = (nm % 4 == 0 && nm % 100 != 0) || (nm % 400 == 0);
-        return nhuan ? 29 : 28;
+ThoiGian DoiXe::nhapThoiGian(const std::string& nhan) {
+    while (true) {
+        int ng = Utils::nhapSoNguyen("Ngay " + nhan + " (1-31): ", 1, 31);
+        int th = Utils::nhapSoNguyen("Thang " + nhan + " (1-12): ", 1, 12);
+        int nm = Utils::nhapSoNguyen("Nam " + nhan + ": ", 2020, 2100);
+        int g = Utils::nhapSoNguyen("Gio " + nhan + " (0-23): ", 0, 23);
+        if (ThoiGian::laNgayHopLe(ng, th, nm, g)) {
+            return ThoiGian(ng, th, nm, g);
+        }
+        std::cout << "[Loi] Ngay " << ng << "/" << th << "/" << nm
+                  << " khong ton tai trong lich! Vui long nhap lai.\n";
     }
-    if (th == 4 || th == 6 || th == 9 || th == 11) return 30;
-    return 31;
 }
 
-DoiXe::~DoiXe() {
-    for (auto hd : danhSachHD) delete hd;
-    for (auto xe : danhSachXe) delete xe;
-}
-
-// Chuc nang 1: Them xe moi vao cua hang
+// Them xe moi vao cua hang
 void DoiXe::themXe() {
     int loai = Utils::nhapSoNguyen("Loai xe (1:Xe dap, 2:Xe may, 3:O to 4 cho, 4:O to 7 cho): ", 1, 4);
     std::string ma = Utils::nhapChuoiKhongRong("Nhap ma xe: ");
 
-    // Kiem tra trung ma xe
-    for (auto xe : danhSachXe) {
+    for (const auto& xe : danhSachXe) {
         if (xe->getMaXe() == ma) {
             std::cout << "[Loi] Ma xe '" << ma << "' da ton tai!\n";
             return;
@@ -34,19 +34,22 @@ void DoiXe::themXe() {
     std::string ten = Utils::nhapChuoiKhongRong("Nhap ten xe: ");
     std::string bs = (loai == 1) ? "Khong co" : Utils::nhapChuoiKhongRong("Nhap bien so: ");
 
-    PhuongTien* xeMoi = PhuongTienFactory::taoPhuongTien(loai, ma, ten, bs);
+    auto xeMoi = PhuongTienFactory::taoPhuongTien(loai, ma, ten, bs);
     if (xeMoi != nullptr) {
-        danhSachXe.push_back(xeMoi);
+        danhSachXe.push_back(std::move(xeMoi));
         std::cout << "-> Them xe thanh cong!\n";
     }
 }
 
-// Chuc nang 2: Lap hop dong thue xe
+// Lap hop dong thue xe
 void DoiXe::lapHopDong() {
     std::string maXe = Utils::nhapChuoiKhongRong("Nhap ma xe muon thue: ");
     PhuongTien* xeChon = nullptr;
-    for (auto xe : danhSachXe) {
-        if (xe->getMaXe() == maXe) { xeChon = xe; break; }
+    for (const auto& xe : danhSachXe) {
+        if (xe->getMaXe() == maXe) {
+            xeChon = xe.get();
+            break;
+        }
     }
     if (!xeChon || xeChon->isDangThue()) {
         std::cout << "[Loi] Xe khong ton tai hoac dang co nguoi thue!\n";
@@ -59,112 +62,125 @@ void DoiXe::lapHopDong() {
     std::string bl = Utils::nhapChuoiKhongRong("Hang bang lai (Khong/A/A1/B): ");
     KhachThue kh(maKH, tenKH, tuoi, bl);
 
-    // Kiem tra dieu kien thue da hinh theo tung loai xe
     if (!xeChon->dieuKienThue(kh)) {
         std::cout << "[Loi] Khach khong du dieu kien tuoi hoac bang lai cho loai xe nay!\n";
         return;
     }
 
     std::string maHD = Utils::nhapChuoiKhongRong("Nhap ma hop dong: ");
+    for (const auto& hd : danhSachHD) {
+        if (hd->getMaHD() == maHD) {
+            std::cout << "[Loi] Ma hop dong '" << maHD << "' da ton tai!\n";
+            return;
+        }
+    }
+
     int loaiHD = Utils::nhapSoNguyen("Hinh thuc thue (1: Theo ngay, 2: Theo thang): ", 1, 2);
-    int ng = Utils::nhapSoNguyen("Ngay bat dau (1-31): ", 1, 31);
-    int th = Utils::nhapSoNguyen("Thang bat dau (1-12): ", 1, 12);
-    int nm = Utils::nhapSoNguyen("Nam bat dau: ", 2020, 2100);
-    int g = Utils::nhapSoNguyen("Gio bat dau (0-23): ", 0, 23);
-    ThoiGian bd(ng, th, nm, g);
+    ThoiGian bd = nhapThoiGian("bat dau");
 
     if (loaiHD == 1) {
         int soNgay = Utils::nhapSoNguyen("So ngay thue: ", 1, 365);
-        int ktNg = ng + soNgay;
-        int ktTh = th;
-        int ktNm = nm;
-        while (ktNg > soNgayCuaThang(ktTh, ktNm)) {
-            ktNg -= soNgayCuaThang(ktTh, ktNm);
-            ktTh++;
-if (ktTh > 12) {
-                ktTh = 1;
-                ktNm++;
-            }
-        }
-        ThoiGian kt(ktNg, ktTh, ktNm, g);
-        danhSachHD.push_back(new HopDongNgay(maHD, kh, xeChon, bd, kt));
+        ThoiGian kt = bd.congNgay(soNgay);
+        danhSachHD.push_back(std::make_unique<HopDongNgay>(maHD, kh, xeChon, bd, kt));
     } else {
         int soThang = Utils::nhapSoNguyen("So thang thue: ", 1, 24);
-        int tongThang = (th - 1) + soThang;
-        int ktNm = nm + tongThang / 12;
-        int ktTh = tongThang % 12 + 1;
-        int maxNg = soNgayCuaThang(ktTh, ktNm);
-        int ktNg = (ng > maxNg) ? maxNg : ng;
-        ThoiGian kt(ktNg, ktTh, ktNm, g);
-        danhSachHD.push_back(new HopDongThang(maHD, kh, xeChon, bd, kt, soThang));
+        ThoiGian kt = bd.congThang(soThang);
+        danhSachHD.push_back(std::make_unique<HopDongThang>(maHD, kh, xeChon, bd, kt, soThang));
     }
     xeChon->setDangThue(true);
-    std::cout << "-> Lap hop dong thanh cong! Tien coc: " << xeChon->getTienCoc() << " VND\n";
+
+    std::ios_base::fmtflags flags = std::cout.flags();
+    std::cout << std::fixed << std::setprecision(0)
+              << "-> Lap hop dong thanh cong! Tien coc: " << xeChon->getTienCoc() << " VND\n";
+    std::cout.flags(flags);
 }
 
-// Chuc nang 3: Tra xe va tinh tien
+// Tra xe va tinh tien
 void DoiXe::traXe() {
     std::string maHD = Utils::nhapChuoiKhongRong("Nhap ma hop dong can tra xe: ");
-    for (auto hd : danhSachHD) {
+    for (const auto& hd : danhSachHD) {
         if (hd->getMaHD() == maHD && !hd->isDaTra()) {
-            int ng = Utils::nhapSoNguyen("Ngay tra thuc te: ", 1, 31);
-            int th = Utils::nhapSoNguyen("Thang tra thuc te: ", 1, 12);
-            int nm = Utils::nhapSoNguyen("Nam tra thuc te: ", 2020, 2100);
-            int g = Utils::nhapSoNguyen("Gio tra thuc te (0-23): ", 0, 23);
+            ThoiGian thucTra = nhapThoiGian("tra thuc te");
+            if (thucTra < hd->getNgayBatDau()) {
+                std::cout << "[Loi] Thoi gian tra thuc te khong duoc truoc thoi gian bat dau thue!\n";
+                return;
+            }
             double huHong = Utils::nhapSoThuc("Phi hu hong (nhap 0 neu khong co): ", 0, 1000000000);
 
-            hd->setTraXe(ThoiGian(ng, th, nm, g), huHong);
+            hd->setTraXe(thucTra, huHong);
             hd->getXe()->setDangThue(false);
-            std::cout << "-> Tong tien khach can thanh toan (da tru coc): " << hd->tinhTong() << " VND\n";
+
+            double tong = hd->tinhTong();
+            std::ios_base::fmtflags flags = std::cout.flags();
+            std::cout << std::fixed << std::setprecision(0);
+            if (tong < 0) {
+                std::cout << "-> Tra xe thanh cong! Hoan lai tien coc cho khach: "
+                          << (-tong) << " VND\n";
+            } else {
+                std::cout << "-> Tra xe thanh cong! Tong tien khach can thanh toan them (da tru coc): "
+                          << tong << " VND\n";
+            }
+            std::cout.flags(flags);
             return;
         }
     }
     std::cout << "[Loi] Khong tim thay hop dong chua thanh toan!\n";
 }
 
-// Chuc nang 4: Danh sach xe dang cho thue
+// Danh sach xe dang cho thue
 void DoiXe::hienThiXeDangThue() const {
     std::cout << "--- DANH SACH XE DANG CHO THUE ---\n";
-    for (auto xe : danhSachXe) {
-        if (xe->isDangThue()) xe->hienThi();
+    bool coXe = false;
+    for (const auto& xe : danhSachXe) {
+        if (xe->isDangThue()) {
+            xe->hienThi();
+            coXe = true;
+        }
+    }
+    if (!coXe) {
+        std::cout << "Hien khong co xe nao dang duoc thue.\n";
     }
 }
 
-// Chuc nang 5: Xe sap den han tra (trong vong 24h toi)
+// Xe sap den han tra (trong vong 24h toi)
 void DoiXe::hienThiXeSapDenHan() const {
-    int ng = Utils::nhapSoNguyen("Nhap ngay hien tai: ", 1, 31);
-    int th = Utils::nhapSoNguyen("Nhap thang hien tai: ", 1, 12);
-    int nm = Utils::nhapSoNguyen("Nhap nam hien tai: ", 2020, 2100);
-    int g = Utils::nhapSoNguyen("Nhap gio hien tai (0-23): ", 0, 23);
-    ThoiGian hienTai(ng, th, nm, g);
-
+    ThoiGian hienTai = nhapThoiGian("hien tai");
     std::cout << "--- XE SAP DEN HAN TRA (CON DUOI 24 GIO) ---\n";
-    for (auto hd : danhSachHD) {
+    bool coXe = false;
+    for (const auto& hd : danhSachHD) {
         if (!hd->isDaTra()) {
             double conLai = hd->getNgayDuKienTra() - hienTai;
             if (conLai >= 0 && conLai <= 24) {
                 hd->getXe()->hienThi();
+                coXe = true;
             }
         }
     }
+    if (!coXe) {
+        std::cout << "Khong co xe nao sap den han tra trong 24 gio toi.\n";
+    }
 }
 
-// Chuc nang 6: Thong ke doanh thu theo loai xe
+// Thong ke doanh thu theo loai xe
 void DoiXe::thongKeDoanhThu() const {
-    double dtXeDap = 0, dtXeMay = 0, dtOTo4 = 0, dtOTo7 = 0;
-    for (auto hd : danhSachHD) {
+    std::map<std::string, double> doanhThu = {
+        {"Xe dap", 0},
+        {"Xe may", 0},
+        {"O to 4 cho", 0},
+        {"O to 7 cho", 0}
+    };
+    for (const auto& hd : danhSachHD) {
         if (hd->isDaTra()) {
             double thu = hd->tienThue() + hd->phiPhat() + hd->getPhiHuHong();
-            std::string loai = hd->getXe()->getLoaiXe();
-if (loai == "Xe dap") dtXeDap += thu;
-            else if (loai == "Xe may") dtXeMay += thu;
-            else if (loai == "O to 4 cho") dtOTo4 += thu;
-            else if (loai == "O to 7 cho") dtOTo7 += thu;
+            doanhThu[hd->getXe()->getLoaiXe()] += thu;
         }
     }
-    std::cout << "--- DOANH THU THEO LOAI XE ---\n"
-              << "1. Xe dap:    " << dtXeDap << " VND\n"
-              << "2. Xe may:    " << dtXeMay << " VND\n"
-              << "3. O to 4 cho:" << dtOTo4 << " VND\n"
-              << "4. O to 7 cho:" << dtOTo7 << " VND\n";
+    std::ios_base::fmtflags flags = std::cout.flags();
+    std::cout << std::fixed << std::setprecision(0)
+              << "--- DOANH THU THEO LOAI XE ---\n"
+              << "1. Xe dap:     " << doanhThu["Xe dap"] << " VND\n"
+              << "2. Xe may:     " << doanhThu["Xe may"] << " VND\n"
+              << "3. O to 4 cho: " << doanhThu["O to 4 cho"] << " VND\n"
+              << "4. O to 7 cho: " << doanhThu["O to 7 cho"] << " VND\n";
+    std::cout.flags(flags);
 }
